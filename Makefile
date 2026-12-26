@@ -15,8 +15,14 @@ $(BUILD)/test_telemetry: tests/test_telemetry.c src/telemetry.c src/telemetry.h 
 $(BUILD):
 	mkdir -p $@
 
-test: $(BUILD)/test_telemetry
+
+
+test: $(BUILD)/test_telemetry $(BUILD)/mission-control
 	./$(BUILD)/test_telemetry
+	./$(BUILD)/mission-control --help > $(BUILD)/help.txt
+	grep -Fq "Usage:" $(BUILD)/help.txt
+	grep -Fq "Example: ./build/mission-control 22 42" $(BUILD)/help.txt
+
 
 clean:
 	rm -rf $(BUILD)
